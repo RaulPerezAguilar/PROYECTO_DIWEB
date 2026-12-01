@@ -1,0 +1,159 @@
+ACTUALIZACION DEL PROYECTO - FASE 7
+Organizacion y aplicacion de selectores CSS - Mi Recetario
+===========================================================
+
+Se mantiene el proyecto, la funcionalidad y la estructura. Se han hecho
+cambios pequenos para cumplir lo que pide el enunciado (UD7 Proyecto) y para
+que los colores se usen como en la guia de estilos y el mockup de Figma
+(Desarrollo/Figma/Guia de estilos y Desarrollo/Mockup/Inicio.png).
+
+
+1. ANALISIS DE LOS ESTILOS ACTUALES
+-----------------------------------
+Selectores utilizados:
+  - De etiqueta: body, header, h1, h2, h3, p, a, section, table, th, td,
+    aside, footer.
+  - De clase (BEM): .navegacion, .navegacion__enlace,
+    .navegacion__enlace--actual, .tarjeta, .tarjeta__titulo,
+    .tarjeta__texto, .tarjeta--destacada, y la nueva .texto-destacado.
+  - Agrupados: "h1, h2, h3" y "th, td".
+  - Media query: @media (prefers-color-scheme: dark).
+
+Elementos que compartian estilos / reglas duplicadas encontradas:
+  - h1, h2 y h3 repetian el mismo color.
+  - th y td repetian el mismo borde y el mismo padding.
+  - .navegacion__enlace repetia el color que ya tiene "a".
+  - .tarjeta__titulo repetia el color que ya tiene "h3".
+  - .tarjeta__texto repetia el tamano de letra que ya tiene "p".
+  - Las tablas tenian border="1" y width="500" en el HTML, repitiendo lo
+    que ya hace el CSS (presentacion mezclada con el contenido).
+  - El comentario de h3 decia "Parrafos" (error de documentacion).
+
+Uso de colores:
+  - Antes casi todo era verde (titulos, cabecera, lateral, pie). En el
+    mockup el verde solo se usa como acento y la regla de la guia es
+    60-30-10: fondo claro / superficies / verde.
+
+Selectores excesivamente especificos:
+  - No hay selectores con id ni !important.
+
+
+2. CLASES CREADAS / UTILIZADAS
+------------------------------
+Navegacion (BEM, se usa en las 4 paginas):
+  .navegacion                 -> bloque: el menu <nav>.
+  .navegacion__enlace         -> elemento: cada enlace del menu. Usa el
+                                 color del texto (color: inherit), sin
+                                 subrayado y con un pequeno espacio lateral,
+                                 como en el mockup.
+  .navegacion__enlace--actual -> modificador: la pagina en la que estas va
+                                 subrayada con una linea verde de 2px
+                                 (#5B7B2F), igual que "Inicio" en el mockup.
+
+Tarjetas de recetas (BEM, se usa en index.html):
+  .tarjeta            -> bloque: cada receta. Fondo blanco, esquinas de
+                         12px (radio de la guia) y sombra suave.
+  .tarjeta__titulo    -> elemento: titulo de la receta (sin margen
+                         superior; el color lo hereda de h3).
+  .tarjeta__texto     -> elemento: autor, tiempo y dificultad en Texto
+                         secundario (#4A4A4A).
+  .tarjeta--destacada -> modificador: receta resaltada con Verde suave
+                         (#E7EDD9).
+
+Texto destacado (NUEVA, reutilizable):
+  .texto-destacado    -> subtitulo de cada pagina: 20px (tamano Subtitulo
+                         de la guia) en Texto secundario (#4A4A4A), como
+                         "Crea tu recetario y comparte lo que cocinas." en
+                         el mockup. Se aplica en:
+                           - index.html   "Crea tu recetario y comparte..."
+                           - pagina2.html "6 recetas encontradas"
+                           - pagina3.html "Por Jhonal - 30 min - ..."
+
+No se han creado clases para botones ni formularios porque el proyecto no
+tiene esos componentes (el enunciado indica que solo se trabaje con los que
+realmente se usan).
+
+
+3. COMPONENTES ORGANIZADOS CON BEM
+----------------------------------
+  - navegacion  (bloque + elemento + modificador)
+  - tarjeta     (bloque + 2 elementos + modificador)
+Se cumple el minimo de dos componentes con bloques, elementos y al menos un
+modificador.
+
+
+4. PROBLEMAS DE ESPECIFICIDAD CORREGIDOS
+----------------------------------------
+  - .navegacion__enlace tenia fijado el mismo verde que "a". Al ser una
+    clase gana a "a", asi que en modo oscuro los enlaces del menu se
+    habrian quedado en verde oscuro (ilegibles). Ahora usa
+    color: inherit: toma el color del texto de la pagina y cambia solo en
+    modo oscuro sin necesitar otra regla.
+  - .tarjeta__titulo repetia el color de h3; se quita y lo hereda, asi no
+    hay dos reglas peleando por la misma propiedad.
+  - Se quitan los atributos border="1" y width="500" de las <table>; ahora
+    el aspecto de las tablas depende solo del CSS.
+  - .tarjeta--destacada se declara despues de .tarjeta (misma
+    especificidad, gana la ultima), tanto en modo claro como en oscuro.
+  - No se usan ids para dar estilos ni !important.
+
+
+5. ORGANIZACION DEL CSS (CSS/estilos.css)
+-----------------------------------------
+El archivo queda dividido en bloques con comentarios:
+  1. ESTILOS BASE            -> body, titulos, parrafos, enlaces.
+  2. ESTRUCTURA DE LA PAGINA -> header, section, aside, footer.
+  3. TABLAS                  -> table, th, td.
+  FASE 7 - CLASES REUTILIZABLES Y BEM -> navegacion, tarjeta,
+                                         texto-destacado.
+  PRESENTACION OSCURA        -> media query del modo oscuro.
+
+
+6. COLORES (GUIA DE ESTILOS) Y PRESENTACION CLARA / OSCURA
+----------------------------------------------------------
+En el CSS del proyecto no existia version oscura, asi que se ha anadido.
+Se activa automaticamente con @media (prefers-color-scheme: dark) cuando el
+sistema o el navegador estan en modo oscuro; si no, se ve la clara.
+
+Modo claro (como el mockup de Inicio):
+  - Fondo de pagina ............ #FAF9F5 (Fondo claro)
+  - Texto y titulos ............ #242D25 (Texto principal)
+  - Textos de apoyo ............ #4A4A4A (Texto secundario)
+  - Cabecera, pie, tarjetas, tabla #FFFFFF (Superficie)
+  - Lineas separadoras y bordes de tabla #DCE2D3 (Separadores)
+  - Lateral, cabecera de tabla, tarjeta destacada #E7EDD9 (Verde suave)
+  - Enlaces y pagina actual .... #5B7B2F (Normal / CTA)
+  - Las secciones ya no tienen caja blanca: el contenido va sobre el
+    fondo de la pagina y lo que resalta son las tarjetas, como en el
+    mockup.
+
+Modo oscuro (misma idea, invertida):
+  - Fondo de pagina ............ #242D25 (Texto principal)
+  - Texto y titulos ............ #FAF9F5 (Fondo claro)
+  - Textos de apoyo ............ #DCE2D3 (Separadores)
+  - Cabecera, pie, tarjetas, tabla #4A4A4A (Texto secundario)
+  - Bordes ..................... #7C8576 (Bordes)
+  - Lateral, cabecera de tabla, tarjeta destacada #2F4A22 (verde oscuro
+    del logo y del panel oscuro de la guia)
+  - Enlaces y pagina actual .... #E7EDD9 (Verde suave)
+
+Para probar el modo claro con Windows en oscuro: en Chrome, F12 > menu de
+3 puntos > More tools > Rendering > "Emulate CSS media feature
+prefers-color-scheme" > light (o dark para el oscuro).
+
+
+7. ARCHIVOS MODIFICADOS
+-----------------------
+  - CSS/estilos.css   -> reorganizado, reglas agrupadas, duplicados
+                         quitados, colores segun la guia, .texto-destacado
+                         y modo oscuro anadidos.
+  - HTML/index.html   -> tabla sin border/width, .texto-destacado.
+  - HTML/pagina2.html -> tabla sin border/width, .texto-destacado.
+  - HTML/pagina3.html -> tabla sin border/width, .texto-destacado.
+  - HTML/plantilla.html -> sin cambios.
+
+
+8. PENDIENTE (lo debe hacer el alumno)
+--------------------------------------
+  - Capturas de pantalla antes y despues de la refactorizacion (entregable
+    4), en modo claro y en modo oscuro.

@@ -1,0 +1,36 @@
+FASE 7 - CAMBIOS REALIZADOS
+
+Se ha mantenido el proyecto original y solo se han añadido cambios básicos:
+
+1. CSS/estilos.css
+   - Se mantiene todo el CSS original.
+   - Se añaden al final clases BEM para:
+     * Navegación
+     * Tarjetas de recetas
+
+2. HTML/index.html
+   - Navegación con BEM.
+   - Tarjetas de recetas con BEM.
+   - La tercera tarjeta usa el modificador tarjeta--destacada.
+
+3. HTML/pagina2.html
+   - Navegación con BEM.
+   - Explorar usa el modificador navegacion__enlace--actual.
+
+4. HTML/pagina3.html
+   - Navegación con BEM.
+   - Ver receta usa el modificador navegacion__enlace--actual.
+
+5. HTML/plantilla.html
+   - Se enlaza estilos.css.
+   - Navegación con las mismas clases reutilizables.
+
+BEM usado:
+- navegacion
+- navegacion__enlace
+- navegacion__enlace--actual
+
+- tarjeta
+- tarjeta__titulo
+- tarjeta__texto
+- tarjeta--destacada
